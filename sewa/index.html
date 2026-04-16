@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dicari Nomor WhatsApp untuk Disewakan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg1:#0f172a;
+  --bg2:#1e293b;
+  --text:#ffffff;
+  --card:rgba(255,255,255,0.05);
+}
+
+.light {
+  --bg1:#e2e8f0;
+  --bg2:#f8fafc;
+  --text:#0f172a;
+  --card:rgba(0,0,0,0.05);
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body {
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  color:var(--text);
+  text-align:center;
+  transition:0.3s;
+}
+
+/* Toggle */
+.toggle {
+  position:absolute;
+  top:20px;
+  right:20px;
+  cursor:pointer;
+  background:#3b82f6;
+  padding:10px 15px;
+  border-radius:20px;
+}
+
+/* Container */
+.container {
+  padding:50px 20px;
+}
+
+/* Card */
+.card {
+  background:var(--card);
+  backdrop-filter:blur(10px);
+  border-radius:20px;
+  padding:25px;
+  max-width:420px;
+  margin:auto;
+}
+
+/* Rate */
+.rate {
+  margin:10px 0;
+  padding:12px;
+  border-radius:12px;
+  background:rgba(34,197,94,0.2);
+}
+
+/* Button */
+.btn {
+  display:inline-block;
+  margin-top:20px;
+  padding:15px 25px;
+  background:linear-gradient(45deg,#22c55e,#16a34a);
+  border-radius:50px;
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+}
+
+/* Countdown */
+.countdown {
+  margin:20px 0;
+  font-size:18px;
+  color:#facc15;
+}
+
+/* Testimoni */
+.testi-box {
+  margin-top:30px;
+  overflow:hidden;
+  height:30px;
+}
+
+.testi {
+  animation:slide 10s infinite;
+}
+
+@keyframes slide {
+  0% {transform:translateY(0);}
+  25% {transform:translateY(-30px);}
+  50% {transform:translateY(-60px);}
+  75% {transform:translateY(-90px);}
+  100% {transform:translateY(0);}
+}
+
+/* Notif */
+.notif {
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:#22c55e;
+  padding:12px 20px;
+  border-radius:10px;
+  display:none;
+  font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="toggle" onclick="toggleMode()">🌗 Mode</div>
+
+<div class="container">
+  <h1>📢 DICARI NOMOR WHATSAPP</h1>
+  <p>Disewakan untuk keperluan bisnis • Aman • Dibayar setelah selesai</p>
+
+  <div class="countdown" id="countdown"></div>
+
+  <div class="card">
+    <h2>💰 Bayaran</h2>
+
+    <div class="rate">1 Jam - Rp30.000</div>
+    <div class="rate">2 Jam - Rp60.000</div>
+    <div class="rate">3 Jam - Rp90.000</div>
+    <div class="rate">4 Jam - Rp120.000</div>
+    <div class="rate">5 Jam - Rp150.000</div>
+
+    <p style="margin-top:10px;">
+      ✔ Payment setelah waktu sewa habis <br>
+      ✔ WA Business / WA Ori diterima <br>
+      ✔ Aman & tidak merugikan pemilik nomor
+    </p>
+
+    <a href="https://t.me/Daffagnnz" class="btn">DAFTAR SEKARANG</a>
+  </div>
+
+  <!-- TESTIMONI -->
+  <div class="testi-box">
+    <div class="testi">
+      <p>⭐⭐⭐⭐⭐ Udah 3x setor, aman - Andi</p>
+      <p>⭐⭐⭐⭐⭐ Dibayar tepat waktu - Rizky</p>
+      <p>⭐⭐⭐⭐⭐ Gampang & cepet - Dika</p>
+      <p>⭐⭐⭐⭐⭐ Recomended banget - Fajar</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="notif" id="notif"></div>
+
+<script>
+// DARK MODE
+function toggleMode(){
+  document.body.classList.toggle("light");
+}
+
+// COUNTDOWN (2 JAM)
+let end = new Date().getTime() + (2*60*60*1000);
+
+setInterval(()=>{
+  let now = new Date().getTime();
+  let dist = end - now;
+
+  let h = Math.floor(dist/(1000*60*60));
+  let m = Math.floor((dist%(1000*60*60))/(1000*60));
+  let s = Math.floor((dist%(1000*60))/1000);
+
+  document.getElementById("countdown").innerHTML =
+  "🔥 Slot terbatas! Berakhir dalam: "+h+"j "+m+"m "+s+"d";
+
+},1000);
+
+// FAKE NOTIF
+let names = ["Andi","Budi","Rizky","Fajar","Dika","Rian"];
+
+setInterval(()=>{
+  let notif = document.getElementById("notif");
+  let random = names[Math.floor(Math.random()*names.length)];
+
+  notif.innerHTML = "📥 "+random+" baru saja daftar setor nomor";
+  notif.style.display="block";
+
+  setTimeout(()=>{
+    notif.style.display="none";
+  },3000);
+
+},5000);
+
+</script>
+
+</body>
+</html>
